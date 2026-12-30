@@ -2,6 +2,14 @@
     "name": "test-snippets-edge-cases",
     "contributes": {
         "snippets": [
+            null,
+            {
+                "language": null,
+                "path": "./ok.json"
+            },
+            {
+                "language": "nopath"
+            },
             {
                 "language": "dup",
                 "path": "./dup1.json"

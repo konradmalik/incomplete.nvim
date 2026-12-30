@@ -18,6 +18,24 @@ local function try(fn, file)
     vim.notify(("incomplete: skipping '%s': %s"):format(file, result), vim.log.levels.WARN)
 end
 
+---Adds a single package.json snippets entry to the lookup, malformed ones are ignored
+---@param lookup table<string,string[]>
+---@param dir string directory of the package.json
+---@param entry any
+local function add_entry(lookup, dir, entry)
+    if type(entry) ~= "table" or type(entry.path) ~= "string" then return end
+    local languages = entry.language
+    if type(languages) == "string" then languages = { languages } end
+    if type(languages) ~= "table" then return end
+
+    -- absolute, so that it does not depend on cwd when loaded later
+    local path = vim.fs.normalize(vim.fs.abspath(vim.fs.joinpath(dir, entry.path)))
+    for _, lang in ipairs(languages) do
+        lookup[lang] = lookup[lang] or {}
+        table.insert(lookup[lang], path)
+    end
+end
+
 ---Builds a ft to snippet absolute paths lookup table from vscode-like package.json files
 ---@return table<string,string[]>
 local function build_lookup()
@@ -26,20 +44,9 @@ local function build_lookup()
         for _, pkgfile in ipairs(vim.api.nvim_get_runtime_file(pattern, true)) do
             try(function()
                 local dir = vim.fs.dirname(pkgfile)
-                for _, entry in
-                    ipairs(vim.tbl_get(read_json(pkgfile), "contributes", "snippets") or {})
-                do
-                    local languages = entry.language
-                    if type(languages) == "string" then languages = { languages } end
-                    if type(entry.path) == "string" then
-                        -- absolute, so that it does not depend on cwd when loaded later
-                        local path =
-                            vim.fs.normalize(vim.fs.abspath(vim.fs.joinpath(dir, entry.path)))
-                        for _, lang in ipairs(languages or {}) do
-                            lookup[lang] = lookup[lang] or {}
-                            table.insert(lookup[lang], path)
-                        end
-                    end
+                local entries = vim.tbl_get(read_json(pkgfile), "contributes", "snippets") or {}
+                for _, entry in ipairs(entries) do
+                    add_entry(lookup, dir, entry)
                 end
             end, pkgfile)
         end
