@@ -231,4 +231,22 @@ describe("in incomplete module", function()
         -- assert
         assert.are.same({ "wo" }, utils.get_buf_lines(bufnr))
     end)
+
+    it("_handle_autocmd keeps the word when the snippet cannot be parsed", function()
+        -- arrange
+        local winid = get_window(bufnr)
+        local completed_item = utils.simulate_complete_done(winid, bufnr, "${1:unclosed")
+        local message
+        local notify = vim.notify
+        vim.notify = function(msg) message = msg end
+        finally(function() vim.notify = notify end)
+
+        -- act
+        inc._handle_autocmd(completed_item, "accept")
+
+        -- assert
+        assert.are.same({ "word" }, utils.get_buf_lines(bufnr))
+        assert.are.same({ 1, 4 }, vim.api.nvim_win_get_cursor(winid))
+        assert.are.same("incomplete: cannot parse snippet 'word'", message)
+    end)
 end)

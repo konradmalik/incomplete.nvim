@@ -91,7 +91,12 @@ local function expand(word, body)
         return
     end
     vim.api.nvim_buf_set_text(0, row - 1, col - #word, row - 1, col, {})
-    vim.snippet.expand(body)
+    if not pcall(vim.snippet.expand, body) then
+        -- neovim does not support the whole vscode syntax, bring the word back
+        vim.api.nvim_buf_set_text(0, row - 1, col - #word, row - 1, col - #word, { inserted })
+        vim.api.nvim_win_set_cursor(0, { row, col })
+        vim.notify("incomplete: cannot parse snippet '" .. word .. "'", vim.log.levels.WARN)
+    end
 end
 
 ---@param completed_item vim.v.completed_item
