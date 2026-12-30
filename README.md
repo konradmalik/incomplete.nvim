@@ -88,7 +88,7 @@ For reference usage, snippets etc. see [my neovim config](https://github.com/kon
 
 ## Development
 
-Enter the devshell with `nix develop` (or direnv, see `.envrc`). It links a generated `.luarc.json` for
+Enter the devshell with `nix develop` (or direnv). It links a generated `.luarc.json` for
 lua-language-server.
 
 ```bash
