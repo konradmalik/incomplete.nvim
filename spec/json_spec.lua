@@ -92,6 +92,20 @@ describe("json module", function()
         }, actual_snippets)
     end)
 
+    it("returns snippets in a stable order", function()
+        -- act
+        local actual_snippets = json.load_for("go")
+
+        -- assert
+        assert.are.same(
+            { "go: (|-.-|)", "go: (|-.-|)(|-.-|)", "gopher: (|-.-|)", "gopher: (|-.-|)(|-.-|)" },
+            vim.tbl_map(
+                function(i) return i.word .. ": " .. i.user_data.incomplete end,
+                actual_snippets
+            )
+        )
+    end)
+
     it("reads snippets even when prefix is missing", function()
         -- act
         local actual_snippets = json.load_for("org")

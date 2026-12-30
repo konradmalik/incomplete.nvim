@@ -100,6 +100,7 @@ local lookup = nil
 
 ---Reads snippets for a filetype from json files specified in package.json files on the runtimepath.
 ---Each file is converted separately, so snippets with the same name in different files are all kept.
+---Sorted by word, then by info.
 ---@param ft string filetype or "all" for non-filetype specific
 ---@return vim.v.completed_item[]
 function M.load_for(ft)
@@ -109,6 +110,11 @@ function M.load_for(ft)
     for _, file in ipairs(lookup[ft] or {}) do
         vim.list_extend(items, try(function() return load_file(file) end, file) or {})
     end
+    -- json objects have no order, info contains both the description and the body
+    table.sort(items, function(a, b)
+        if a.word ~= b.word then return a.word < b.word end
+        return a.info < b.info
+    end)
     return items
 end
 
