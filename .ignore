@@ -1,4 +1,3 @@
 !.github
 flake.lock
 .luarc.json
-files/spell/*.spl

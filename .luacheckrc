@@ -29,6 +29,4 @@ globals = {
     "vim.wo",
     "vim.go",
     "vim.env",
-    "P",
-    "R",
 }

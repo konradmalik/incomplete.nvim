@@ -1,7 +1,5 @@
 !flake.lock
 .direnv
 result
-*.spl
-*.log
 .luarc.json
 .envrc
