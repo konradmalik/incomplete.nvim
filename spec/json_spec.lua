@@ -15,6 +15,7 @@ describe("json module", function()
             {
                 ["info"] = "when you have enough\n\n(╯°□°)╯彡┻━┻",
                 ["menu"] = "󰩫",
+                ["dup"] = 1,
                 ["user_data"] = {
                     ["incomplete"] = "(╯°□°)╯彡┻━┻",
                 },
@@ -23,6 +24,7 @@ describe("json module", function()
             {
                 ["info"] = "when you have nothing better to say\n\n¯\\_(ツ)_/¯",
                 ["menu"] = "󰩫",
+                ["dup"] = 1,
                 ["user_data"] = {
                     ["incomplete"] = "¯\\_(ツ)_/¯",
                 },
@@ -31,6 +33,7 @@ describe("json module", function()
             {
                 ["info"] = "iksde\n\nxD",
                 ["menu"] = "󰩫",
+                ["dup"] = 1,
                 ["user_data"] = {
                     ["incomplete"] = "xD",
                 },
@@ -61,24 +64,28 @@ describe("json module", function()
             {
                 info = single_info,
                 menu = "󰩫",
+                dup = 1,
                 user_data = { incomplete = single.body },
                 word = "go",
             },
             {
                 info = single_info,
                 menu = "󰩫",
+                dup = 1,
                 user_data = { incomplete = single.body },
                 word = "gopher",
             },
             {
                 info = doubled_info,
                 menu = "󰩫",
+                dup = 1,
                 user_data = { incomplete = doubled.body },
                 word = "go",
             },
             {
                 info = doubled_info,
                 menu = "󰩫",
+                dup = 1,
                 user_data = { incomplete = doubled.body },
                 word = "gopher",
             },
@@ -95,6 +102,7 @@ describe("json module", function()
             {
                 ["info"] = "#+attr_html: :width ...\n\n#+ATTR_HTML: :width ${1:500px}",
                 ["menu"] = "󰩫",
+                ["dup"] = 1,
                 ["user_data"] = {
                     ["incomplete"] = "#+ATTR_HTML: :width ${1:500px}",
                 },
@@ -103,6 +111,7 @@ describe("json module", function()
             {
                 ["info"] = "TODO item\n\nTODO ${1:task description}",
                 ["menu"] = "󰩫",
+                ["dup"] = 1,
                 ["user_data"] = {
                     ["incomplete"] = "TODO ${1:task description}",
                 },

@@ -74,6 +74,7 @@ local function load_file(file)
                     local item = {
                         word = prefix,
                         menu = menu,
+                        dup = 1, -- vim hides items with an already present word otherwise
                         info = info,
                         user_data = { incomplete = body },
                     }
