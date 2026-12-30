@@ -4,10 +4,19 @@ on:
       - main
   pull_request:
 
-name: x86_64-linux
+name: CI
 jobs:
   flake-check:
-    runs-on: ubuntu-latest
+    name: ${{ matrix.system }}
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - system: x86_64-linux
+            runner: ubuntu-latest
+          - system: aarch64-darwin
+            runner: macos-26
     steps:
       - uses: actions/checkout@v7
       - uses: cachix/install-nix-action@v32
